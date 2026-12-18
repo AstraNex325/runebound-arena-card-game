@@ -1,16 +1,17 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Runebound Arena — entrypoint (Node 22, standard library only).
+// The game itself lives in game/ as plain static files a desktop browser
+// loads offline: game/index.html plus its ES modules, no library and no
+// network request. It is a six-mode rune duelling card game: a three-act
+// campaign ladder of twelve rivals, a pick-one-of-three Draft Arena with
+// relics and rest/shop nodes, a date-seeded Daily Duel, Endless Waves, six
+// lethal Puzzle Duels and two-player hotseat, over seventy-eight cards in
+// six factions with fourteen keywords, hero powers and resonance combos.
+// This program hands the entry in: it copies game/ and screenshots/ from
+// beside this file to the output directory and writes dossier.json there,
+// the summary the judge reads, with the vendored make.fun library.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+const ENTRY_TITLE = 'Runebound Arena — 6 modes, 12 rivals, 78 cards';
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
@@ -43,6 +44,7 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  console.log(`${ENTRY_TITLE}: dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
